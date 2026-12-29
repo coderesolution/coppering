@@ -1,10 +1,10 @@
 # Astro
 
-Copy `assets/clone-defence.mjs` and `assets/clone-defence.d.mts` into `src/lib/`. The endpoint needs an adapter. A fully static site uses the Worker in `assets/receivers/` instead.
+Copy `assets/coppering.mjs` and `assets/coppering.d.mts` into `src/lib/`. The endpoint needs an adapter. A fully static site uses the Worker in `assets/receivers/` instead.
 
 ```ts
 // src/lib/copy-alarm.ts
-import { alarmScript, createReceiver } from "./clone-defence.mjs";
+import { alarmScript, createReceiver } from "./coppering.mjs";
 import { fileStore } from "./file-store.mjs";
 
 const siteUrl = "https://example.com";

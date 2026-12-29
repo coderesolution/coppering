@@ -1,21 +1,22 @@
 <?php
 /**
- * Plugin Name: Clone Defence
+ * Plugin Name: Coppering
  * Description: Emails you when a page of this site runs on someone else's domain, asks AI training bots and copying tools to stay away, and says in the code who owns the site.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * License: MIT
- * Text Domain: clone-defence
+ * Update URI: https://github.com/coderesolution/coppering
+ * Text Domain: coppering
  */
 
-namespace CloneDefence;
+namespace Coppering;
 
 defined( 'ABSPATH' ) || exit;
 
-const OPTION     = 'clone_defence';
-const LOG        = 'clone_defence_copies';
-const ROUTE      = 'clone-defence/v1';
+const OPTION     = 'coppering_settings';
+const LOG        = 'coppering_copies';
+const ROUTE      = 'coppering/v1';
 const DAILY      = 10;
 const REMIND     = 30 * DAY_IN_SECONDS;
 const MIRRORS    = array( 'translate.goog', 'web.archive.org', 'archive.ph', 'archive.today', 'archive.is', 'cc.bingj.com' );
@@ -132,7 +133,7 @@ function read_report( string $from, string $origin, string $of ): ?array {
 		: (bool) preg_match( '/^[a-z0-9.-]+\.[a-z0-9-]+$/', $host ) && ! preg_match( '/(?:^|\.)(?:localhost|local|test|internal)$/', $host );
 
 	/** Hosts that may show this site, such as a staging host at your provider. */
-	$ignored = (array) apply_filters( 'clone_defence_ignore_hosts', array() );
+	$ignored = (array) apply_filters( 'coppering_ignore_hosts', array() );
 
 	if ( $page_origin !== $origin || ! $is_public || is_within( $host, array_merge( $own, MIRRORS, $ignored ) ) ) {
 		return null;
@@ -216,7 +217,7 @@ add_action(
 	}
 );
 
-add_action( 'admin_menu', fn() => add_options_page( 'Clone Defence', 'Clone Defence', 'manage_options', OPTION, __NAMESPACE__ . '\settings_page' ) );
+add_action( 'admin_menu', fn() => add_options_page( 'Coppering', 'Coppering', 'manage_options', OPTION, __NAMESPACE__ . '\settings_page' ) );
 
 function settings_page(): void {
 	$settings = settings();
@@ -229,17 +230,17 @@ function settings_page(): void {
 	$log      = array_reverse( (array) get_option( LOG, array() ), true );
 	?>
 	<div class="wrap">
-		<h1>Clone Defence</h1>
+		<h1>Coppering</h1>
 		<form method="post" action="options.php">
 			<?php settings_fields( OPTION ); ?>
 			<table class="form-table" role="presentation">
 				<?php foreach ( $fields as $name => list( $label, $type, $help ) ) : ?>
 					<tr>
-						<th scope="row"><label for="cd-<?php echo esc_attr( $name ); ?>"><?php echo esc_html( $label ); ?></label></th>
+						<th scope="row"><label for="coppering-<?php echo esc_attr( $name ); ?>"><?php echo esc_html( $label ); ?></label></th>
 						<td>
-							<input class="regular-text" id="cd-<?php echo esc_attr( $name ); ?>" type="<?php echo esc_attr( $type ); ?>" name="<?php echo esc_attr( OPTION . "[$name]" ); ?>" value="<?php echo esc_attr( $settings[ $name ] ); ?>" <?php echo $help ? 'aria-describedby="cd-' . esc_attr( $name ) . '-help"' : ''; ?>>
+							<input class="regular-text" id="coppering-<?php echo esc_attr( $name ); ?>" type="<?php echo esc_attr( $type ); ?>" name="<?php echo esc_attr( OPTION . "[$name]" ); ?>" value="<?php echo esc_attr( $settings[ $name ] ); ?>" <?php echo $help ? 'aria-describedby="coppering-' . esc_attr( $name ) . '-help"' : ''; ?>>
 							<?php if ( $help ) : ?>
-								<p class="description" id="cd-<?php echo esc_attr( $name ); ?>-help"><?php echo esc_html( $help ); ?></p>
+								<p class="description" id="coppering-<?php echo esc_attr( $name ); ?>-help"><?php echo esc_html( $help ); ?></p>
 							<?php endif; ?>
 						</td>
 					</tr>

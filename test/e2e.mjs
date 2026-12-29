@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SKILL = fileURLToPath(new URL("../skills/clone-defence/", import.meta.url));
+const SKILL = fileURLToPath(new URL("../skills/coppering/", import.meta.url));
 const APPS = process.env.APPS;
 const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
@@ -44,7 +44,7 @@ function write(folder, files) {
 
 function core(folder) {
   mkdirSync(folder, { recursive: true });
-  for (const file of ["clone-defence.mjs", "clone-defence.d.mts"]) {
+  for (const file of ["coppering.mjs", "coppering.d.mts"]) {
     cpSync(join(SKILL, "assets", file), join(folder, file));
   }
 }
@@ -121,9 +121,9 @@ const stacks = {
     mkdirSync(join(folder, "mail"), { recursive: true });
     write(folder, { "mu/catch-mail.php": `<?php add_filter("pre_wp_mail", function ($_, $mail) { file_put_contents("/mail/" . uniqid() . ".json", wp_json_encode($mail)); return true; }, 10, 2);` });
     setInterval(() => { for (const file of readdirSync(join(folder, "mail"))) { mails.push(JSON.parse(readFileSync(join(folder, "mail", file), "utf8"))); rmSync(join(folder, "mail", file)); } }, 200).unref();
-    write(folder, { "blueprint.json": JSON.stringify({ steps: [{ step: "activatePlugin", pluginPath: "clone-defence/clone-defence.php" }] }) });
+    write(folder, { "blueprint.json": JSON.stringify({ steps: [{ step: "activatePlugin", pluginPath: "coppering/coppering.php" }] }) });
     return start(folder, "npx", ["-y", "--prefer-offline", "@wp-playground/cli@3.1.65", "server", "--wp=7.2", `--port=${port}`, `--site-url=http://site.localtest.me:${port}`, "--blueprint=blueprint.json",
-      `--mount=${join(SKILL, "assets/wordpress/clone-defence")}:/wordpress/wp-content/plugins/clone-defence`, `--mount=${join(folder, "mu")}:/wordpress/wp-content/mu-plugins`, `--mount-before-install=${join(folder, "mail")}:/mail`]);
+      `--mount=${join(SKILL, "assets/wordpress/coppering")}:/wordpress/wp-content/plugins/coppering`, `--mount=${join(folder, "mu")}:/wordpress/wp-content/mu-plugins`, `--mount-before-install=${join(folder, "mail")}:/mail`]);
   },
 };
 

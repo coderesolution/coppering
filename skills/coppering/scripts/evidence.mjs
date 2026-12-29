@@ -75,8 +75,8 @@ async function save(path, data, details = {}) {
 }
 
 async function openChrome() {
-  const profile = await mkdtemp(join(tmpdir(), "clone-defence-"));
-  const extra = process.env.CLONE_DEFENCE_CHROME_ARGS?.split(" ").filter(Boolean) ?? [];
+  const profile = await mkdtemp(join(tmpdir(), "coppering-"));
+  const extra = process.env.COPPERING_CHROME_ARGS?.split(" ").filter(Boolean) ?? [];
   const child = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", "--disable-background-networking", "--disable-component-update", "--disable-sync", ...extra, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const address = await new Promise((done, fail) => {
     let log = "";
@@ -313,7 +313,7 @@ await writeFile(join(folder, "SHA256SUMS"), fingerprints, { flag: "wx" });
 await writeFile(join(folder, "manifest.json"), JSON.stringify({ startedAt, finishedAt: new Date(), label: values.label, addresses, nameservers, pages: pages.map(({ requests, ...page }) => page), files: manifest, skipped }, null, 2), { flag: "wx" });
 await writeFile(join(folder, "RECORD.md"), `# ${values.label ?? hostname}
 
-Saved ${startedAt.toISOString()} (UTC), by clone-defence.
+Saved ${startedAt.toISOString()} (UTC), by Coppering.
 
 | Page | Answer | Height at 1440px | Height at 390px |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 // A copy alarm of its own, for a site with no server: Vue or React built to static files, Webflow, Framer, Shopify.
 // One Worker can watch several sites. Bind a KV namespace as COPIES, and set RESEND_API_KEY as a secret.
 
-import { createReceiver } from "./clone-defence.mjs";
+import { createReceiver } from "./coppering.mjs";
 
 const SITES = [{ siteUrl: "https://example.com", to: "you@example.com" }];
 const FROM = "Copy alarm <alarm@example.com>";

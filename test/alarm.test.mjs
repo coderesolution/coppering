@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import vm from "node:vm";
-import { alarmScript, createReceiver, memoryStore, readReport, shouldNotify } from "../skills/clone-defence/assets/clone-defence.mjs";
+import { alarmScript, createReceiver, memoryStore, readReport, shouldNotify } from "../skills/coppering/assets/coppering.mjs";
 
 const site = { siteUrl: "https://www.studio.example", otherDomains: ["studio.co.example"] };
 const endpointUrl = "/api/seen";
