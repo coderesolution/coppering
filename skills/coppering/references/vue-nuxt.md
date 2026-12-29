@@ -2,11 +2,11 @@
 
 ## Nuxt
 
-Copy `assets/clone-defence.mjs` and `assets/clone-defence.d.mts` into `shared/`.
+Copy `assets/coppering.mjs` and `assets/coppering.d.mts` into `shared/`.
 
 ```ts
 // nuxt.config.ts
-import { alarmScript } from "./shared/clone-defence.mjs";
+import { alarmScript } from "./shared/coppering.mjs";
 
 const siteUrl = "https://example.com";
 
@@ -23,7 +23,7 @@ export default defineNuxtConfig({
 
 ```ts
 // server/api/seen.get.ts
-import { createReceiver } from "../../shared/clone-defence.mjs";
+import { createReceiver } from "../../shared/coppering.mjs";
 
 const receive = createReceiver({
   siteUrl: "https://example.com",

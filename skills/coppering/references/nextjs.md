@@ -1,10 +1,10 @@
 # Next.js (App Router)
 
-Copy `assets/clone-defence.mjs` and `assets/clone-defence.d.mts` into `lib/`. This example is for a site on its own server, with `file-store.mjs` from `alarm.md`. On Vercel or Netlify, swap in a hosted store. Use the site's own mailer if it has one.
+Copy `assets/coppering.mjs` and `assets/coppering.d.mts` into `lib/`. This example is for a site on its own server, with `file-store.mjs` from `alarm.md`. On Vercel or Netlify, swap in a hosted store. Use the site's own mailer if it has one.
 
 ```ts
 // lib/copy-alarm.ts
-import { alarmScript, createReceiver } from "./clone-defence.mjs";
+import { alarmScript, createReceiver } from "./coppering.mjs";
 import { fileStore } from "./file-store.mjs";
 
 const siteUrl = "https://example.com";

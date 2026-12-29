@@ -8,7 +8,7 @@
 
 import { createHash } from "node:crypto";
 import { parseArgs } from "node:util";
-import { alarmScript, ownHosts } from "../assets/clone-defence.mjs";
+import { alarmScript, ownHosts } from "../assets/coppering.mjs";
 import { BLOCKED_VISITORS, ROBOTS_ONLY, SITE_COPIERS, TRAINING_BOTS } from "./bots.mjs";
 
 const { positionals, values } = parseArgs({

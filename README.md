@@ -1,4 +1,4 @@
-# Clone defence
+# Coppering
 
 An agent skill that helps protect a website you own from being copied, and helps you act when it has been.
 
@@ -14,20 +14,22 @@ You can't stop a public website being copied. You can notice quickly, prove it, 
 
 ## Install
 
-Copy `skills/clone-defence` into your agent's skills folder. For Claude Code that is `~/.claude/skills/`:
+Copy `skills/coppering` into your agent's skills folder. For Claude Code that is `~/.claude/skills/`:
 
 ```bash
-git clone https://github.com/coderesolution/clone-defence.git
+git clone https://github.com/coderesolution/coppering.git
 mkdir -p ~/.claude/skills
-cp -R clone-defence/skills/clone-defence ~/.claude/skills/
+cp -R coppering/skills/coppering ~/.claude/skills/
 ```
+
+It was called Clone defence until 29 December 2026. If you have that version, delete `~/.claude/skills/clone-defence` once you've copied this one. On WordPress, note your settings, then swap the old plugin for this one and enter them again: its settings and alarm address have new names.
 
 Then ask for what you want: "protect this site from being copied", or "someone is selling my site as a template, help".
 
 The scripts also run on their own, with Node 22 and no dependencies:
 
 ```bash
-node skills/clone-defence/scripts/check.mjs https://example.com
+node skills/coppering/scripts/check.mjs https://example.com
 ```
 
 ## Where it works

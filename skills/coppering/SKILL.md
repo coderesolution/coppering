@@ -1,9 +1,9 @@
 ---
-name: clone-defence
+name: coppering
 description: Protect a website you own from being copied, scraped, ripped or resold as a template, and deal with it when it happens. Adds a copy alarm that emails you when your site's code runs on another domain, turns away AI training bots and copying tools without hurting search, puts ownership notices in the code, checks what a live site has, saves dated evidence, compares a suspected copy with the original, and prepares a takedown. Works with Next.js, React, Vue, Nuxt, Astro, WordPress, and hosted builders such as Webflow and Framer through a small Worker. Use it whenever someone says their site was stolen, ripped, cloned or sold as a template, asks how to stop scrapers or AI copying their site, wants to block GPTBot or HTTrack, wants proof of what their site looked like on a date, or asks what to send a copier, even if they don't name this skill. Not for scraping or copying other people's sites, or for general bot, spam or DDoS problems.
 ---
 
-# Clone defence
+# Coppering
 
 Nobody can make a public website impossible to copy: anything a browser shows can be saved, or rebuilt from a screenshot. What works is making a copy quick to notice, easy to prove and fast to take down. Say so early, because people arrive hoping for a wall.
 

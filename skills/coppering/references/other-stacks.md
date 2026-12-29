@@ -14,7 +14,7 @@ Paste the tag where the platform takes custom head code: Webflow in Site setting
 
 ## The Worker
 
-1. Copy `cloudflare-worker.mjs` and `clone-defence.mjs` into a folder and fill in `SITES` and `FROM`.
+1. Copy `cloudflare-worker.mjs` and `coppering.mjs` into a folder and fill in `SITES` and `FROM`.
 2. Create a KV namespace and bind it as `COPIES`.
 3. Set `RESEND_API_KEY` as a secret, or change `notify` to the mail service the user has.
 4. Deploy it, then print the tag with its address.
@@ -44,4 +44,4 @@ app.get("/api/seen", async (req, res) => {
 
 ## Laravel, Rails, Django, Drupal
 
-Use the Worker, or port `readReport` and `shouldNotify` from `clone-defence.mjs`. The WordPress plugin is the same logic in PHP. Keep every check in `readReport`: they are what stops strangers filling your inbox.
+Use the Worker, or port `readReport` and `shouldNotify` from `coppering.mjs`. The WordPress plugin is the same logic in PHP. Keep every check in `readReport`: they are what stops strangers filling your inbox.
